@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "vector_revision": 1,
+  "generator": {
+    "library": "astronomy-engine",
+    "pinned_version": "2.1.19",
+    "registry_source": "https://registry.npmjs.org/astronomy-engine/latest",
+    "license": "MIT",
+    "api_docs": "https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md",
+    "used_api": [
+      "Body",
+      "Observer(latitude, longitude, height)",
+      "Equator(body, date, observer, ofdate=true, aberration=true)",
+      "Horizon(date, observer, ra, dec, refraction=\"normal\")",
+      "Illumination(Body.Moon, date)",
+      "MoonPhase(date)",
+      "SearchMoonPhase(targetLon, dateStart, limitDays)",
+      "SearchMoonQuarter(dateStart)",
+      "NextMoonQuarter(mq)"
+    ],
+    "deterministic": true,
+    "note": "All numeric values are produced by astronomy-engine; no local formulas."
+  },
+  "conventions": {
+    "time": "ISO 8601 UTC; input dates are JavaScript Date objects built from Z-suffixed strings",
+    "azimuth_deg": "degrees clockwise from true north: 0=N, 90=E, 180=S, 270=W, range [0,360)",
+    "altitude_deg": "degrees above the horizon, positive up, range [-90,+90]; includes \"normal\" atmospheric refraction",
+    "ra_hours_of_date": "right ascension in sidereal hours [0,24), mean equinox of date",
+    "dec_deg_of_date": "declination in degrees [-90,+90], mean equator of date",
+    "horizontal_method": "Equator(..., ofdate=true, aberration=true) -> Horizon(date, observer, ra, dec, \"normal\")",
+    "illuminated_fraction": "Illumination(Body.Moon, date).phase_fraction, range [0,1]",
+    "phase_angle_deg": "Illumination(Body.Moon, date).phase_angle, in degrees",
+    "phase_longitude_deg": "MoonPhase(date) = Sun->Moon ecliptic longitude difference; 0=new, 90=first quarter, 180=full, 270=third quarter",
+    "phase_check_tolerance": "within_tolerance = |delta_minutes_vs_known| <= 15 AND |phase_error_deg_at_event| <= 0.05"
+  },
+  "locations": [
+    {
+      "id": "dhaka",
+      "name": "Dhaka, Bangladesh",
+      "latitude": 23.8103,
+      "longitude": 90.4125,
+      "height": 5
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo, Norway (northern city, >55N)",
+      "latitude": 59.9139,
+      "longitude": 10.7522,
+      "height": 23
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney, Australia (southern city, <0 lat)",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "height": 58
+    }
+  ],
+  "bodies": [
+    "Sun",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Saturn"
+  ],
+  "horizon_vectors": [
+    {
+      "id": "dhaka-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "location_id": "dhaka",
+      "location_name": "Dhaka, Bangladesh",
+      "observer": {
+        "latitude_deg": 23.8103,
+        "longitude_deg": 90.4125,
+        "height_m": 5
+      },
+      "positions": {
+        "Sun": {
+          "altitude_deg": -6.074988150247094,
+          "azimuth_deg": 249.88273772907274,
+          "ra_hours_of_date": 19.859764483808043,
+          "dec_deg_of_date": -20.831825176984385
+        },
+        "Moon": {
+          "altitude_deg": -44.430771133380176,
+          "azimuth_deg": 253.39197638785174,
+          "ra_hours_of_date": 17.07793024713753,
+          "dec_deg_of_date": -27.992034979975553
+        },
+        "Mercury": {
+          "altitude_deg": -10.303114326650444,
+          "azimuth_deg": 248.93805535378118,
+          "ra_hours_of_date": 19.604237545606527,
+          "dec_deg_of_date": -23.309239983122865
+        },
+        "Venus": {
+          "altitude_deg": -4.218133063922636,
+          "azimuth_deg": 248.4530032491756,
+          "ra_hours_of_date": 20.022081068455982,
+          "dec_deg_of_date": -21.39463459152525
+        },
+        "Mars": {
+          "altitude_deg": -7.734651596458889,
+          "azimuth_deg": 249.24425301614673,
+          "ra_hours_of_date": 19.767937929479636,
+          "dec_deg_of_date": -22.061760944152542
+        },
+        "Jupiter": {
+          "altitude_deg": 12.594530180101202,
+          "azimuth_deg": 70.91911159978112,
+          "ra_hours_of_date": 7.3989235186950655,
+          "dec_deg_of_date": 22.32819658883026
+        },
+        "Saturn": {
+          "altitude_deg": 52.297203352231364,
+          "azimuth_deg": 228.00472986079254,
+          "ra_hours_of_date": 23.88592222765455,
+          "dec_deg_of_date": -3.149455211947686
+        }
+      }
+    },
+    {
+      "id": "dhaka-evening-2026-06-21",
+      "date_utc": "2026-06-21T18:00:00Z",
+      "location_id": "dhaka",
+      "location_name": "Dhaka, Bangladesh",
+      "observer": {
+        "latitude_deg": 23.8103,
+        "longitude_deg": 90.4125,
+        "height_m": 5
+      },
+      "positions": {
+        "Sun": {
+          "altitude_deg": -42.41071760263577,
+          "azimuth_deg": 359.93125156507443,
+          "ra_hours_of_date": 6.027714442084995,
+          "dec_deg_of_date": 23.77895195220359
+        },
+        "Moon": {
+          "altitude_deg": -3.3743867582727205,
+          "azimuth_deg": 269.7451190994373,
+          "ra_hours_of_date": 11.825004249590295,
+          "dec_deg_of_date": -1.594473518610786
+        },
+        "Mercury": {
+          "altitude_deg": -38.328864581815765,
+          "azimuth_deg": 329.249070275033,
+          "ra_hours_of_date": 7.726438802949539,
+          "dec_deg_of_date": 21.494763514287932
+        },
+        "Venus": {
+          "altitude_deg": -29.624695421445907,
+          "azimuth_deg": 313.0072891854302,
+          "ra_hours_of_date": 8.863131159558838,
+          "dec_deg_of_date": 20.05386028358848
+        },
+        "Mars": {
+          "altitude_deg": -33.47719609033746,
+          "azimuth_deg": 44.243240404660185,
+          "ra_hours_of_date": 3.493203418252916,
+          "dec_deg_of_date": 18.904595223413178
+        },
+        "Jupiter": {
+          "altitude_deg": -36.153435153384066,
+          "azimuth_deg": 324.4134359211213,
+          "ra_hours_of_date": 8.042498729075303,
+          "dec_deg_of_date": 21.258931517765483
+        },
+        "Saturn": {
+          "altitude_deg": -10.102223933920868,
+          "azimuth_deg": 81.58395859960194,
+          "ra_hours_of_date": 0.867584540023026,
+          "dec_deg_of_date": 3.4980290445037063
+        }
+      }
+    },
+    {
+      "id": "oslo-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "location_id": "oslo",
+      "location_name": "Oslo, Norway (northern city, >55N)",
+      "observer": {
+        "latitude_deg": 59.9139,
+        "longitude_deg": 10.7522,
+        "height_m": 23
+      },
+      "positions": {
+        "Sun": {
+          "altitude_deg": 8.826043596910509,
+          "azimuth_deg": 187.93083242462222,
+          "ra_hours_of_date": 19.82070395333213,
+          "dec_deg_of_date": -20.969051992175267
+        },
+        "Moon": {
+          "altitude_deg": -6.969382249162649,
+          "azimuth_deg": 222.30579539799476,
+          "ra_hours_of_date": 17.092782221543377,
+          "dec_deg_of_date": -28.22891666922702
+        },
+        "Mercury": {
+          "altitude_deg": 6.104932024096897,
+          "azimuth_deg": 191.25656851849237,
+          "ra_hours_of_date": 19.566574934583265,
+          "dec_deg_of_date": -23.381246374508564
+        },
+        "Venus": {
+          "altitude_deg": 8.400242873159158,
+          "azimuth_deg": 185.6180607807982,
+          "ra_hours_of_date": 19.98201594430207,
+          "dec_deg_of_date": -21.53905064964535
+        },
+        "Mars": {
+          "altitude_deg": 7.524612276945902,
+          "azimuth_deg": 189.11819306702148,
+          "ra_hours_of_date": 19.72926245463965,
+          "dec_deg_of_date": -22.172389150862617
+        },
+        "Jupiter": {
+          "altitude_deg": -6.30957684329276,
+          "azimuth_deg": 13.632858901263893,
+          "ra_hours_of_date": 7.398230102634386,
+          "dec_deg_of_date": 22.900516614448364
+        },
+        "Saturn": {
+          "altitude_deg": 14.925125802905654,
+          "azimuth_deg": 124.87743781422255,
+          "ra_hours_of_date": 23.88364211384312,
+          "dec_deg_of_date": -3.1028057403412843
+        }
+      }
+    },
+    {
+      "id": "sydney-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "location_id": "sydney",
+      "location_name": "Sydney, Australia (southern city, <0 lat)",
+      "observer": {
+        "latitude_deg": -33.8688,
+        "longitude_deg": 151.2093,
+        "height_m": 58
+      },
+      "positions": {
+        "Sun": {
+          "altitude_deg": -27.11900561531894,
+          "azimuth_deg": 212.98126982241692,
+          "ra_hours_of_date": 19.835837525739947,
+          "dec_deg_of_date": -21.462958557990863
+        },
+        "Moon": {
+          "altitude_deg": -27.849551378874523,
+          "azimuth_deg": 170.39904689859034,
+          "ra_hours_of_date": 17.105570035444913,
+          "dec_deg_of_date": -27.614686500665698
+        },
+        "Mercury": {
+          "altitude_deg": -26.54640930121596,
+          "azimuth_deg": 208.18386982729996,
+          "ra_hours_of_date": 19.57972724707235,
+          "dec_deg_of_date": -23.931531115008458
+        },
+        "Venus": {
+          "altitude_deg": -25.484738815391466,
+          "azimuth_deg": 214.85154145341562,
+          "ra_hours_of_date": 19.998655150768094,
+          "dec_deg_of_date": -22.04290781413584
+        },
+        "Mars": {
+          "altitude_deg": -26.644814695061257,
+          "azimuth_deg": 211.06424857598796,
+          "ra_hours_of_date": 19.74380105957503,
+          "dec_deg_of_date": -22.69254095985589
+        },
+        "Jupiter": {
+          "altitude_deg": 29.064561653845104,
+          "azimuth_deg": 26.45031537635904,
+          "ra_hours_of_date": 7.402947043098246,
+          "dec_deg_of_date": 22.275158000905794
+        },
+        "Saturn": {
+          "altitude_deg": 3.722051667238432,
+          "azimuth_deg": 268.55294480895964,
+          "ra_hours_of_date": 23.89677591539173,
+          "dec_deg_of_date": -3.2734465274623994
+        }
+      }
+    },
+    {
+      "id": "dhaka-eclipse-2024-04-08",
+      "date_utc": "2024-04-08T18:21:00Z",
+      "location_id": "dhaka",
+      "location_name": "Dhaka, Bangladesh",
+      "observer": {
+        "latitude_deg": 23.8103,
+        "longitude_deg": 90.4125,
+        "height_m": 5
+      },
+      "positions": {
+        "Sun": {
+          "altitude_deg": -57.95065191847246,
+          "azimuth_deg": 9.91479916098044,
+          "ra_hours_of_date": 1.1912736824578471,
+          "dec_deg_of_date": 7.819495991206986
+        },
+        "Moon": {
+          "altitude_deg": -58.14010202831466,
+          "azimuth_deg": 10.05987895833009,
+          "ra_hours_of_date": 1.1882154595191272,
+          "dec_deg_of_date": 7.620195835061924
+        },
+        "Mercury": {
+          "altitude_deg": -53.670619619815625,
+          "azimuth_deg": 2.0800054463505813,
+          "ra_hours_of_date": 1.4599226480978533,
+          "dec_deg_of_date": 12.498121722946207
+        },
+        "Venus": {
+          "altitude_deg": -59.65104776561844,
+          "azimuth_deg": 39.17403006786547,
+          "ra_hours_of_date": 0.30316258389311557,
+          "dec_deg_of_date": 0.5713382819881291
+        },
+        "Mars": {
+          "altitude_deg": -49.720873042554075,
+          "azimuth_deg": 72.84146635223371,
+          "ra_hours_of_date": 22.973475825519262,
+          "dec_deg_of_date": -7.671529317389547
+        },
+        "Jupiter": {
+          "altitude_deg": -43.01755052944924,
+          "azimuth_deg": 328.0895672083511,
+          "ra_hours_of_date": 3.1332095964550097,
+          "dec_deg_of_date": 17.002032136216314
+        },
+        "Saturn": {
+          "altitude_deg": -50.95250547138403,
+          "azimuth_deg": 71.55769590755712,
+          "ra_hours_of_date": 23.072568572588427,
+          "dec_deg_of_date": -7.539161993978821
+        }
+      }
+    }
+  ],
+  "moon_illumination": [
+    {
+      "id": "illum-dhaka-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "illuminated_fraction": 0.10421085381920625,
+      "phase_angle_deg": 142.33325094373743,
+      "visual_magnitude": -7.309697427525311,
+      "heliocentric_distance_au": 0.9815688866951958,
+      "geocentric_distance_au": 0.0027009130681144317,
+      "phase_longitude_deg": 322.72344230831675
+    },
+    {
+      "id": "illum-dhaka-evening-2026-06-21",
+      "date_utc": "2026-06-21T18:00:00Z",
+      "illuminated_fraction": 0.4843186079931372,
+      "phase_angle_deg": 91.79724987633993,
+      "visual_magnitude": -9.997041321336617,
+      "heliocentric_distance_au": 1.0161352181469427,
+      "geocentric_distance_au": 0.0025901980242971473,
+      "phase_longitude_deg": 88.0552448996658
+    },
+    {
+      "id": "illum-oslo-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "illuminated_fraction": 0.10421085381920625,
+      "phase_angle_deg": 142.33325094373743,
+      "visual_magnitude": -7.309697427525311,
+      "heliocentric_distance_au": 0.9815688866951958,
+      "geocentric_distance_au": 0.0027009130681144317,
+      "phase_longitude_deg": 322.72344230831675
+    },
+    {
+      "id": "illum-sydney-noon-2026-01-15",
+      "date_utc": "2026-01-15T12:00:00Z",
+      "illuminated_fraction": 0.10421085381920625,
+      "phase_angle_deg": 142.33325094373743,
+      "visual_magnitude": -7.309697427525311,
+      "heliocentric_distance_au": 0.9815688866951958,
+      "geocentric_distance_au": 0.0027009130681144317,
+      "phase_longitude_deg": 322.72344230831675
+    },
+    {
+      "id": "illum-dhaka-eclipse-2024-04-08",
+      "date_utc": "2024-04-08T18:21:00Z",
+      "illuminated_fraction": 0.000009351255330913855,
+      "phase_angle_deg": 179.64958050242154,
+      "visual_magnitude": -4.028365899222752,
+      "heliocentric_distance_au": 0.9991047119515771,
+      "geocentric_distance_au": 0.002405098619556862,
+      "phase_longitude_deg": 359.9958990251368
+    }
+  ],
+  "moon_phase_checks": [
+    {
+      "name": "New moon / total solar eclipse of 2024-04-08",
+      "phase": "new",
+      "target_longitude_deg": 0,
+      "search_from_utc": "2024-04-01T00:00:00Z",
+      "search_limit_days": 15,
+      "engine_event_utc": "2024-04-08T18:21:25.288Z",
+      "engine_phase_longitude_deg": 9.3599794581678e-11,
+      "illumination_at_event": {
+        "illuminated_fraction": 0.00000937168192877147,
+        "phase_angle_deg": 179.64919798715263,
+        "visual_magnitude": -4.028407847031602,
+        "heliocentric_distance_au": 0.9991047919698105,
+        "geocentric_distance_au": 0.0024051022799801694,
+        "phase_longitude_deg": 9.3599794581678e-11
+      },
+      "known_reference_utc": "2024-04-08T18:21:00Z",
+      "known_reference_source": "NASA/Espenak phases of the Moon 2001-2025",
+      "delta_minutes_vs_known": 0.42146666666666666,
+      "phase_error_deg_at_event": 9.356426744488999e-11,
+      "within_tolerance": true
+    },
+    {
+      "name": "Full moon of 2024-04-23",
+      "phase": "full",
+      "target_longitude_deg": 180,
+      "search_from_utc": "2024-04-15T00:00:00Z",
+      "search_limit_days": 15,
+      "engine_event_utc": "2024-04-23T23:49:38.266Z",
+      "engine_phase_longitude_deg": 179.99999999999233,
+      "illumination_at_event": {
+        "illuminated_fraction": 0.9997842706886145,
+        "phase_angle_deg": 1.6831500057731716,
+        "visual_magnitude": -12.57341928374402,
+        "heliocentric_distance_au": 1.0083581067651697,
+        "geocentric_distance_au": 0.002672287235097157,
+        "phase_longitude_deg": 179.99999999999233
+      },
+      "known_reference_utc": "2024-04-23T23:49:00Z",
+      "known_reference_source": "NASA/Espenak phases of the Moon 2001-2025",
+      "delta_minutes_vs_known": 0.6377666666666667,
+      "phase_error_deg_at_event": -7.73070496506989e-12,
+      "within_tolerance": true
+    },
+    {
+      "name": "New moon / annular solar eclipse of 2024-10-02",
+      "phase": "new",
+      "target_longitude_deg": 0,
+      "search_from_utc": "2024-09-25T00:00:00Z",
+      "search_limit_days": 15,
+      "engine_event_utc": "2024-10-02T18:49:54.542Z",
+      "engine_phase_longitude_deg": 359.9999999999977,
+      "illumination_at_event": {
+        "illuminated_fraction": 0.000007688372970326984,
+        "phase_angle_deg": 179.68226108647556,
+        "visual_magnitude": -3.761864285553155,
+        "heliocentric_distance_au": 0.9979954570944743,
+        "geocentric_distance_au": 0.0027173105439799,
+        "phase_longitude_deg": 359.9999999999977
+      },
+      "known_reference_utc": "2024-10-02T18:49:00Z",
+      "known_reference_source": "NASA/Espenak phases of the Moon 2001-2025",
+      "delta_minutes_vs_known": 0.9090333333333334,
+      "phase_error_deg_at_event": -2.2737367544323206e-12,
+      "within_tolerance": true
+    },
+    {
+      "name": "Full moon of 2024-10-17",
+      "phase": "full",
+      "target_longitude_deg": 180,
+      "search_from_utc": "2024-10-10T00:00:00Z",
+      "search_limit_days": 15,
+      "engine_event_utc": "2024-10-17T11:26:55.910Z",
+      "engine_phase_longitude_deg": 180.00000000012486,
+      "illumination_at_event": {
+        "illuminated_fraction": 0.9997987095493434,
+        "phase_angle_deg": 1.625843672419138,
+        "visual_magnitude": -12.839045217158876,
+        "heliocentric_distance_au": 0.9988353679983495,
+        "geocentric_distance_au": 0.0023887840379029916,
+        "phase_longitude_deg": 180.00000000012486
+      },
+      "known_reference_utc": "2024-10-17T11:26:00Z",
+      "known_reference_source": "NASA/Espenak phases of the Moon 2001-2025",
+      "delta_minutes_vs_known": 0.9318333333333333,
+      "phase_error_deg_at_event": 1.248281478183344e-10,
+      "within_tolerance": true
+    }
+  ],
+  "moon_quarter_series": [
+    {
+      "quarter_code": 2,
+      "phase": "full",
+      "event_utc": "2026-01-03T10:03:26.043Z",
+      "phase_longitude_deg": 180.00000000002808
+    },
+    {
+      "quarter_code": 3,
+      "phase": "third_quarter",
+      "event_utc": "2026-01-10T15:49:02.731Z",
+      "phase_longitude_deg": 269.999999999997
+    },
+    {
+      "quarter_code": 0,
+      "phase": "new",
+      "event_utc": "2026-01-18T19:52:39.367Z",
+      "phase_longitude_deg": 359.99999999999875
+    },
+    {
+      "quarter_code": 1,
+      "phase": "first_quarter",
+      "event_utc": "2026-01-26T04:47:56.246Z",
+      "phase_longitude_deg": 90.00000000000591
+    },
+    {
+      "quarter_code": 2,
+      "phase": "full",
+      "event_utc": "2026-02-01T22:09:49.657Z",
+      "phase_longitude_deg": 180.00000000000693
+    },
+    {
+      "quarter_code": 3,
+      "phase": "third_quarter",
+      "event_utc": "2026-02-09T12:43:45.995Z",
+      "phase_longitude_deg": 270.00000000001796
+    },
+    {
+      "quarter_code": 0,
+      "phase": "new",
+      "event_utc": "2026-02-17T12:01:47.328Z",
+      "phase_longitude_deg": 359.99999999997624
+    },
+    {
+      "quarter_code": 1,
+      "phase": "first_quarter",
+      "event_utc": "2026-02-24T12:28:08.778Z",
+      "phase_longitude_deg": 90.00000000004104
+    }
+  ]
+}

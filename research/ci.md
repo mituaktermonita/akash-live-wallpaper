@@ -279,7 +279,7 @@ base64 -i upload-keystore.jks | pbcopy                   # macOS
 | `if:` with secrets | Not allowed; use `$GITHUB_ENV` or job-level `env`, then `if: env.X` | `[VERIFIED][12][13]` |
 | `runner.temp` in job-level `env` | Not available there (`runner` context is allowed in step-level `env`/`run`) | `[VERIFIED][13]` |
 | Script injection | Pass values via `env:` and expand `"$VAR"`; never splice `${{ secrets.X }}` into `run:` | `[VERIFIED][11][12]` |
-| Keystore decoding | Use `printf '%s' "$KEYSTORE_BASE64" \| base64 --decode`, `chmod 600`, `test -s`, cleanup `if: always()` | `[INFERRED]` |
+| Keystore decoding | Decode with `printf '%s' "$KEYSTORE_BASE64"` into `base64 --decode`; `chmod 600`, `test -s`, cleanup `if: always()` | `[INFERRED]` |
 | Missing `storeFile` | Guard signing config on file/env presence before Gradle configures it | `[INFERRED]` |
 | Debug-signed "release" | Current repo hardcodes debug signing for release; fix via §4b, and never publish debug artifacts | `[VERIFIED — local file]` + `[INFERRED]` |
 | Duplicate artifact name | `upload-artifact@v4+` artifacts are immutable; one name per job/run | `[VERIFIED][10]` |
