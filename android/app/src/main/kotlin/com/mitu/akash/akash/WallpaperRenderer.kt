@@ -165,7 +165,7 @@ class WallpaperRenderer(context: Context) {
         val r = 18f * scale
         glowPaint.shader = RadialGradient(
             p.x, p.y, r * 0.4f, p.x, p.y, r * 5f,
-            intArrayOf(Color.argb(150, 255, 226, 150), Color.argb(0, 255, 200, 120)),
+            longArrayOf(Color.pack(Color.argb(150, 255, 226, 150)), Color.pack(Color.argb(0, 255, 200, 120))),
             floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
         )
         canvas.drawCircle(p.x, p.y, r * 5f, glowPaint)
@@ -185,7 +185,7 @@ class WallpaperRenderer(context: Context) {
         val r = 14f * scale
         glowPaint.shader = RadialGradient(
             p.x, p.y, r * 0.5f, p.x, p.y, r * 4f,
-            intArrayOf(Color.argb(90, 210, 225, 255), Color.argb(0, 180, 200, 255)),
+            longArrayOf(Color.pack(Color.argb(90, 210, 225, 255)), Color.pack(Color.argb(0, 180, 200, 255))),
             floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
         )
         canvas.drawCircle(p.x, p.y, r * 4f, glowPaint)

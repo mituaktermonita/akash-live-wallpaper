@@ -140,7 +140,7 @@ class AkashWallpaperService : WallpaperService() {
         private fun registerSensor() {
             if (sensorRegistered || accelerometer == null || sensorManager == null) return
             try {
-                sensorManager.registerEventListener(sensorListener, accelerometer, SensorManager.SENSOR_DELAY_UI)
+                sensorManager.registerListener(sensorListener, accelerometer, SensorManager.SENSOR_DELAY_UI)
                 sensorRegistered = true
             } catch (_: Exception) {
                 sensorRegistered = false
@@ -150,7 +150,7 @@ class AkashWallpaperService : WallpaperService() {
         private fun unregisterSensor() {
             if (!sensorRegistered) return
             try {
-                sensorManager?.unregisterEventListener(sensorListener)
+                sensorManager?.unregisterListener(sensorListener)
             } catch (_: Exception) {
                 // Ignore.
             }

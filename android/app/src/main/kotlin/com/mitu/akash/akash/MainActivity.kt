@@ -40,8 +40,8 @@ class MainActivity : FlutterActivity() {
      */
     private fun launchWallpaperChooser(): Boolean {
         val component = ComponentName(this, AkashWallpaperService::class.java)
-        val direct = Intent(Intent.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-            putExtra(Intent.EXTRA_LIVE_WALLPAPER_COMPONENT, component)
+        val direct = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+            putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, component)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         if (canHandle(direct)) {
@@ -53,7 +53,7 @@ class MainActivity : FlutterActivity() {
             }
         }
         val chooser = Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER).apply {
-            putExtra(Intent.EXTRA_LIVE_WALLPAPER_COMPONENT, component)
+            putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, component)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         return try {
