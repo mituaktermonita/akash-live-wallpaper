@@ -1,0 +1,1054 @@
+Skip to main content
+API REFERENCE
+Essentials
+More
+Design & Plan
+More
+Develop
+More
+Google Play
+More
+Blog
+More
+Android Studio
+Android API Reference
+Overview
+Android Platform
+Packages
+API level
+REL
+37.2
+37.1
+37
+36.1
+36
+35
+34
+33
+32
+31
+30
+29
+28
+27
+26
+25
+24
+23
+22
+21
+20
+19
+18
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Class Index
+Package Index
+android
+android.accessibilityservice
+android.accounts
+android.adservices
+android.adservices.adid
+android.adservices.adselection
+android.adservices.appsetid
+android.adservices.common
+android.adservices.customaudience
+android.adservices.exceptions
+android.adservices.measurement
+android.adservices.ondevicepersonalization
+android.adservices.signals
+android.adservices.topics
+android.animation
+android.annotation
+android.app
+Overview
+Interfaces
+Classes
+ActionBar
+ActionBar.LayoutParams
+ActionBar.Tab
+Activity
+ActivityGroup
+ActivityManager
+ActivityManager.AppTask
+ActivityManager.MemoryInfo
+ActivityManager.ProcessErrorStateInfo
+ActivityManager.RecentTaskInfo
+ActivityManager.RunningAppProcessInfo
+ActivityManager.RunningServiceInfo
+ActivityManager.RunningTaskInfo
+ActivityManager.TaskDescription
+ActivityManager.TaskDescription.Builder
+ActivityOptions
+ActivityOptions.LaunchCookie
+AlarmManager
+AlarmManager.AlarmClockInfo
+AlertDialog
+AlertDialog.Builder
+AliasActivity
+AnrTypes
+AnrWarningResult
+AppComponentFactory
+AppInteractionAttribution
+AppInteractionAttribution.Builder
+AppInteractionContract
+AppInteractionManager
+AppInteractionSession
+AppInteractionSession.CreateParams
+AppInteractionSession.CreateParams.Builder
+AppInteractionSession.UpdateParams
+AppInteractionSession.UpdateParams.Builder
+Application
+ApplicationErrorReport
+ApplicationErrorReport.AnrInfo
+ApplicationErrorReport.BatteryInfo
+ApplicationErrorReport.CrashInfo
+ApplicationErrorReport.RunningServiceInfo
+ApplicationExitInfo
+ApplicationExitInfo.AnrInfo
+ApplicationStartInfo
+AppOpsManager
+AppOpsManager.OnOpNotedCallback
+AsyncNotedAppOp
+AutomaticZenRule
+AutomaticZenRule.Builder
+BroadcastOptions
+ComponentCaller
+DatePickerDialog
+Dialog
+DialogFragment
+DirectAction
+DirectAction.Builder
+DownloadManager
+DownloadManager.Query
+DownloadManager.Request
+ExpandableListActivity
+Fragment
+Fragment.SavedState
+FragmentBreadCrumbs
+FragmentContainer
+FragmentController
+FragmentHostCallback
+FragmentManager
+FragmentManager.FragmentLifecycleCallbacks
+FragmentManagerNonConfig
+FragmentTransaction
+GameManager
+GameState
+GrammaticalInflectionManager
+HandoffActivityData
+HandoffActivityData.Builder
+HandoffActivityDataRequestInfo
+HandoffActivityParams
+HandoffActivityParams.Builder
+Instrumentation
+Instrumentation.ActivityMonitor
+Instrumentation.ActivityResult
+IntentService
+KeyguardManager
+KeyguardManager.KeyguardDismissCallback
+KeyguardManager.KeyguardLock
+LauncherActivity
+LauncherActivity.IconResizer
+LauncherActivity.ListItem
+ListActivity
+ListFragment
+LoaderManager
+LocalActivityManager
+LocaleConfig
+LocaleManager
+MediaRouteActionProvider
+MediaRouteButton
+MemoryBudgetManager
+NativeActivity
+Notification
+Notification.Action
+Notification.Action.Builder
+Notification.Action.WearableExtender
+Notification.BigPictureStyle
+Notification.BigTextStyle
+Notification.BridgedNotificationMetadata
+Notification.BubbleMetadata
+Notification.BubbleMetadata.Builder
+Notification.Builder
+Notification.CallStyle
+Notification.CarExtender
+Notification.CarExtender.Builder
+Notification.CarExtender.UnreadConversation
+Notification.DecoratedCustomViewStyle
+Notification.DecoratedMediaCustomViewStyle
+Notification.InboxStyle
+Notification.MediaStyle
+Notification.MessagingStyle
+Notification.MessagingStyle.Message
+Notification.Metric
+Notification.Metric.FixedDate
+Notification.Metric.FixedFloat
+Notification.Metric.FixedInt
+Notification.Metric.FixedText
+Notification.Metric.FixedTime
+Notification.Metric.MetricValue
+Notification.Metric.TimeDifference
+Notification.MetricStyle
+Notification.ProgressStyle
+Notification.ProgressStyle.Point
+Notification.ProgressStyle.Segment
+Notification.ProjectedExtender
+Notification.Style
+Notification.TvExtender
+Notification.WearableExtender
+NotificationChannel
+NotificationChannelGroup
+NotificationManager
+NotificationManager.Policy
+PendingIntent
+Person
+Person.Builder
+PictureInPictureParams
+PictureInPictureParams.Builder
+PictureInPictureUiState
+Presentation
+ProgressDialog
+RemoteAction
+RemoteInput
+RemoteInput.Builder
+SearchableInfo
+SearchManager
+Service
+SharedElementCallback
+StatusBarManager
+SyncNotedAppOp
+TabActivity
+TaskInfo
+TaskLocation
+TaskStackBuilder
+TimePickerDialog
+UiAutomation
+UiModeManager
+VoiceInteractor
+VoiceInteractor.AbortVoiceRequest
+VoiceInteractor.CommandRequest
+VoiceInteractor.CompleteVoiceRequest
+VoiceInteractor.ConfirmationRequest
+VoiceInteractor.PickOptionRequest
+VoiceInteractor.PickOptionRequest.Option
+VoiceInteractor.Prompt
+VoiceInteractor.Request
+WallpaperColors
+WallpaperInfo
+WallpaperManager
+Exceptions
+android.app.admin
+android.app.admin.policy
+android.app.appfunctions
+android.app.appsearch
+android.app.appsearch.exceptions
+android.app.appsearch.observer
+android.app.appsearch.util
+android.app.assist
+android.app.backup
+android.app.blob
+android.app.contentsafety
+android.app.jank
+android.app.job
+android.app.people
+android.app.permissionui
+android.app.privatecompute
+android.app.role
+android.app.sdksandbox
+android.app.sdksandbox.sdkprovider
+android.app.slice
+android.app.time
+android.app.usage
+android.app.voiceinteraction
+android.app.wallpaper
+android.appwidget
+android.bluetooth
+android.bluetooth.le
+android.companion
+android.companion.virtual
+android.content
+android.content.om
+android.content.pm
+android.content.pm.verify.domain
+android.content.pm.webapp
+android.content.res
+android.content.res.loader
+android.credentials
+android.crypto.hpke
+android.database
+android.database.sqlite
+android.devicelock
+android.drm
+android.gesture
+android.graphics
+android.graphics.drawable
+android.graphics.drawable.shapes
+android.graphics.fonts
+android.graphics.pdf
+android.graphics.pdf.component
+android.graphics.pdf.content
+android.graphics.pdf.models
+android.graphics.pdf.models.selection
+android.graphics.text
+android.hardware
+android.hardware.biometrics
+android.hardware.camera2
+android.hardware.camera2.params
+android.hardware.display
+android.hardware.hid
+android.hardware.input
+android.hardware.lights
+android.hardware.serial
+android.hardware.usb
+android.health.connect
+android.health.connect.changelog
+android.health.connect.datatypes
+android.health.connect.datatypes.units
+android.icu.lang
+android.icu.math
+android.icu.number
+android.icu.text
+android.icu.util
+android.inputmethodservice
+android.location
+android.location.altitude
+android.location.provider
+android.media
+android.media.audiofx
+android.media.browse
+android.media.effect
+android.media.metrics
+android.media.midi
+android.media.projection
+android.media.quality
+android.media.session
+android.media.tv
+android.media.tv.ad
+android.media.tv.interactive
+android.mtp
+android.net
+android.net.dns
+android.net.eap
+android.net.http
+android.net.ipsec.ike
+android.net.ipsec.ike.exceptions
+android.net.nsd
+android.net.rtp
+android.net.sip
+android.net.ssl
+android.net.vcn
+android.net.wifi
+android.net.wifi.aware
+android.net.wifi.hotspot2
+android.net.wifi.hotspot2.omadm
+android.net.wifi.hotspot2.pps
+android.net.wifi.p2p
+android.net.wifi.p2p.nsd
+android.net.wifi.rtt
+android.nfc
+android.nfc.cardemulation
+android.nfc.tech
+android.opengl
+android.os
+android.os.ext
+android.os.flagging
+android.os.health
+android.os.multisensory
+android.os.storage
+android.os.storage.operations
+android.os.storage.operations.sources
+android.os.storage.operations.targets
+android.os.strictmode
+android.os.vibrator
+android.preference
+android.print
+android.print.pdf
+android.printservice
+android.provider
+android.ranging
+android.ranging.ble
+android.ranging.ble.cs
+android.ranging.ble.rssi
+android.ranging.oob
+android.ranging.raw
+android.ranging.uwb
+android.ranging.wifi.pd
+android.ranging.wifi.rtt
+android.renderscript
+android.sax
+android.se.omapi
+android.security
+android.security.advancedprotection
+android.security.authenticationpolicy
+android.security.identity
+android.security.keystore
+android.security.net.config
+android.service.assist.classification
+android.service.autofill
+android.service.carrier
+android.service.chooser
+android.service.contentsafety
+android.service.controls
+android.service.controls.actions
+android.service.controls.templates
+android.service.credentials
+android.service.dreams
+android.service.media
+android.service.messaging
+android.service.notification
+android.service.persistentdata
+android.service.quickaccesswallet
+android.service.quicksettings
+android.service.restrictions
+android.service.settings.preferences
+android.service.textservice
+android.service.voice
+android.service.vr
+android.service.wallpaper
+android.speech
+android.speech.tts
+android.system
+android.telecom
+android.telephony
+android.telephony.cdma
+android.telephony.data
+android.telephony.emergency
+android.telephony.euicc
+android.telephony.gsm
+android.telephony.ims
+android.telephony.ims.feature
+android.telephony.ims.stub
+android.telephony.mbms
+android.telephony.satellite
+android.test
+android.test.mock
+android.test.suitebuilder
+android.test.suitebuilder.annotation
+android.text
+android.text.format
+android.text.method
+android.text.style
+android.text.util
+android.transition
+android.util
+android.util.function
+android.util.proto
+android.view
+android.view.accessibility
+android.view.animation
+android.view.autofill
+android.view.contentcapture
+android.view.displayhash
+android.view.inputmethod
+android.view.inspector
+android.view.textclassifier
+android.view.textservice
+android.view.translation
+android.webkit
+android.widget
+android.widget.inline
+android.widget.photopicker
+android.window
+dalvik.annotation
+dalvik.annotation.optimization
+dalvik.bytecode
+dalvik.system
+java.awt.font
+java.beans
+java.io
+java.lang
+java.lang.annotation
+java.lang.invoke
+java.lang.ref
+java.lang.reflect
+java.lang.runtime
+java.math
+java.net
+java.nio
+java.nio.channels
+java.nio.channels.spi
+java.nio.charset
+java.nio.charset.spi
+java.nio.file
+java.nio.file.attribute
+java.nio.file.spi
+java.security
+java.security.acl
+java.security.cert
+java.security.interfaces
+java.security.spec
+java.sql
+java.text
+java.time
+java.time.chrono
+java.time.format
+java.time.temporal
+java.time.zone
+java.util
+java.util.concurrent
+java.util.concurrent.atomic
+java.util.concurrent.locks
+java.util.function
+java.util.jar
+java.util.logging
+java.util.prefs
+java.util.random
+java.util.regex
+java.util.stream
+java.util.zip
+javax.annotation.processing
+javax.crypto
+javax.crypto.interfaces
+javax.crypto.spec
+javax.microedition.khronos.egl
+javax.microedition.khronos.opengles
+javax.net
+javax.net.ssl
+javax.security.auth
+javax.security.auth.callback
+javax.security.auth.login
+javax.security.auth.x500
+javax.security.cert
+javax.sql
+javax.xml
+javax.xml.datatype
+javax.xml.namespace
+javax.xml.parsers
+javax.xml.transform
+javax.xml.transform.dom
+javax.xml.transform.sax
+javax.xml.transform.stream
+javax.xml.validation
+javax.xml.xpath
+org.apache.http.conn
+org.apache.http.conn.scheme
+org.apache.http.conn.ssl
+org.apache.http.params
+org.json
+org.w3c.dom
+org.w3c.dom.ls
+org.xml.sax
+org.xml.sax.ext
+org.xml.sax.helpers
+org.xmlpull.v1
+org.xmlpull.v1.sax2
+Android Developers
+Develop
+API reference
+On this page
+Summary
+XML attributes
+Inherited constants
+Fields
+Public constructors
+Public methods
+Inherited methods
+XML attributes
+Added in API level 7
+WallpaperInfo
+Kotlin |Java
+
+public final class WallpaperInfo
+extends Object implements Parcelable
+
+java.lang.Object
+   ↳	android.app.WallpaperInfo
+
+
+
+This class is used to specify meta information of a wallpaper service.
+
+Summary
+XML attributes
+android:shouldUseDefaultUnfoldTransition
+Indicates that this wallpaper service should receive zoom transition updates when changing the structural state of the device (e.g. 
+android:supportsMultipleDisplays
+Indicates that this wallpaper service can support multiple engines to render on each surface independently. 
+Inherited constants
+From interface android.os.Parcelable
+Fields
+public static final Creator<WallpaperInfo>
+CREATOR
+
+Used to make this class parcelable.
+
+Public constructors
+WallpaperInfo(Context context, ResolveInfo service)
+
+Constructor.
+
+Public methods
+int
+describeContents()
+
+Describe the kinds of special objects contained in this Parcelable instance's marshaled representation.
+
+void
+dump(Printer pw, String prefix)
+ComponentName
+getComponent()
+
+Return the component of the service that implements this wallpaper.
+
+String
+getPackageName()
+
+Return the .apk package that implements this wallpaper.
+
+ServiceInfo
+getServiceInfo()
+
+Return the raw information about the Service implementing this wallpaper.
+
+String
+getServiceName()
+
+Return the class name of the service component that implements this wallpaper.
+
+String
+getSettingsActivity()
+
+Return the class name of an activity that provides a settings UI for the wallpaper.
+
+Uri
+getSettingsSliceUri()
+
+Returns an URI that provides a settings Slice for this wallpaper.
+
+boolean
+getShowMetadataInPreview()
+
+Queries whether any metadata should be shown when previewing the wallpaper.
+
+CharSequence
+loadAuthor(PackageManager pm)
+
+Return a string indicating the author(s) of this wallpaper.
+
+CharSequence
+loadContextDescription(PackageManager pm)
+
+Retrieves a title of the URI that specifies a link for further context about this wallpaper.
+
+Uri
+loadContextUri(PackageManager pm)
+
+Returns an URI that specifies a link for further context about this wallpaper.
+
+CharSequence
+loadDescription(PackageManager pm)
+
+Return a brief summary of this wallpaper's behavior.
+
+Drawable
+loadIcon(PackageManager pm)
+
+Load the user-displayed icon for this wallpaper.
+
+CharSequence
+loadLabel(PackageManager pm)
+
+Load the user-displayed label for this wallpaper.
+
+Drawable
+loadThumbnail(PackageManager pm)
+
+Load the thumbnail image for this wallpaper.
+
+boolean
+shouldUseDefaultUnfoldTransition()
+
+Returns whether this wallpaper should receive default zooming updates when the device changes its state (e.g. when folding or unfolding a foldable device).
+
+boolean
+supportsMultipleDisplays()
+
+Returns whether this wallpaper service can support multiple engines to render on each surface independently.
+
+String
+toString()
+
+Returns a string representation of the object.
+
+void
+writeToParcel(Parcel dest, int flags)
+
+Used to package this object into a Parcel.
+
+Inherited methods
+From class java.lang.Object
+From interface android.os.Parcelable
+XML attributes
+android:shouldUseDefaultUnfoldTransition
+
+Indicates that this wallpaper service should receive zoom transition updates when changing the structural state of the device (e.g. when folding or unfolding a foldable device). When this value is set to true WallpaperService.Engine could receive zoom updates before or after changing the device state. Wallpapers receive zoom updates using WallpaperService.Engine.onZoomChanged(float) and zoom rendering should be handled manually. Zoom updates are delivered only when WallpaperService.Engine is created and not destroyed. Default value is true. Corresponds to WallpaperInfo.shouldUseDefaultUnfoldTransition()
+
+May be a boolean value, such as "true" or "false".
+
+Related methods:
+
+shouldUseDefaultUnfoldTransition()
+android:supportsMultipleDisplays
+
+Indicates that this wallpaper service can support multiple engines to render on each surface independently. An example use case is a multi-display set-up where the wallpaper service can render surfaces to each of the connected displays. Corresponds to WallpaperInfo.supportsMultipleDisplays()
+
+May be a boolean value, such as "true" or "false".
+
+Related methods:
+
+supportsMultipleDisplays()
+Fields
+CREATOR
+Added in API level 7
+public static final Creator<WallpaperInfo> CREATOR
+
+Used to make this class parcelable.
+
+Public constructors
+WallpaperInfo
+Added in API level 7
+public WallpaperInfo (Context context, 
+                ResolveInfo service)
+
+Constructor.
+
+Parameters
+context
+Context: The Context in which we are parsing the wallpaper.
+
+service
+ResolveInfo: The ResolveInfo returned from the package manager about this wallpaper's component.
+
+Throws
+IOException
+XmlPullParserException
+Public methods
+describeContents
+Added in API level 7
+public int describeContents ()
+
+Describe the kinds of special objects contained in this Parcelable instance's marshaled representation. For example, if the object will include a file descriptor in the output of writeToParcel(Parcel,int), the return value of this method must include the CONTENTS_FILE_DESCRIPTOR bit.
+
+Returns
+int
+a bitmask indicating the set of special object types marshaled by this Parcelable object instance.
+Value is either 0 or
+CONTENTS_FILE_DESCRIPTOR
+
+dump
+Added in API level 7
+public void dump (Printer pw, 
+                String prefix)
+
+Parameters
+pw
+Printer
+
+prefix
+String
+
+getComponent
+Added in API level 7
+public ComponentName getComponent ()
+
+Return the component of the service that implements this wallpaper.
+
+Returns
+ComponentName
+
+getPackageName
+Added in API level 7
+public String getPackageName ()
+
+Return the .apk package that implements this wallpaper.
+
+Returns
+String
+
+getServiceInfo
+Added in API level 7
+public ServiceInfo getServiceInfo ()
+
+Return the raw information about the Service implementing this wallpaper. Do not modify the returned object.
+
+Returns
+ServiceInfo
+
+getServiceName
+Added in API level 7
+public String getServiceName ()
+
+Return the class name of the service component that implements this wallpaper.
+
+Returns
+String
+
+getSettingsActivity
+Added in API level 7
+public String getSettingsActivity ()
+
+Return the class name of an activity that provides a settings UI for the wallpaper. You can launch this activity be starting it with an Intent whose action is MAIN and with an explicit ComponentName composed of getPackageName() and the class name returned here.
+
+null will be returned if there is no settings activity associated with the wallpaper.
+
+Returns
+String
+
+getSettingsSliceUri
+Added in API level 29
+public Uri getSettingsSliceUri ()
+
+Returns an URI that provides a settings Slice for this wallpaper. The wallpaper should implement a SliceProvider associated with this URI. The system will display the Slice in the customization section while previewing the live wallpaper. Because this URI is accessible to other apps, it is recommended to protect it with the android.permission.BIND_WALLPAPER permission.
+
+null will be returned if there is no settings Slice URI associated with the wallpaper.
+
+Returns
+Uri
+The URI.
+
+getShowMetadataInPreview
+Added in API level 25
+public boolean getShowMetadataInPreview ()
+
+Queries whether any metadata should be shown when previewing the wallpaper. If this value is set to true, any component that shows a preview of this live wallpaper should also show accompanying information like loadLabel(PackageManager), loadDescription(PackageManager), loadAuthor(PackageManager) and loadContextDescription(PackageManager), so the user gets to know further information about this wallpaper.
+
+Returns
+boolean
+Whether any metadata should be shown when previewing the wallpaper.
+
+loadAuthor
+Added in API level 7
+public CharSequence loadAuthor (PackageManager pm)
+
+Return a string indicating the author(s) of this wallpaper.
+
+Parameters
+pm
+PackageManager
+
+Returns
+CharSequence
+
+Throws
+Resources.NotFoundException
+loadContextDescription
+Added in API level 25
+public CharSequence loadContextDescription (PackageManager pm)
+
+Retrieves a title of the URI that specifies a link for further context about this wallpaper.
+
+Parameters
+pm
+PackageManager: An instance of PackageManager to retrieve the title.
+
+Returns
+CharSequence
+The title.
+
+Throws
+Resources.NotFoundException
+loadContextUri
+Added in API level 25
+public Uri loadContextUri (PackageManager pm)
+
+Returns an URI that specifies a link for further context about this wallpaper.
+
+Parameters
+pm
+PackageManager: An instance of PackageManager to retrieve the URI.
+
+Returns
+Uri
+The URI.
+
+Throws
+Resources.NotFoundException
+loadDescription
+Added in API level 7
+public CharSequence loadDescription (PackageManager pm)
+
+Return a brief summary of this wallpaper's behavior.
+
+Parameters
+pm
+PackageManager
+
+Returns
+CharSequence
+
+Throws
+Resources.NotFoundException
+loadIcon
+Added in API level 7
+public Drawable loadIcon (PackageManager pm)
+
+Load the user-displayed icon for this wallpaper.
+
+Parameters
+pm
+PackageManager: Supply a PackageManager used to load the wallpaper's resources.
+
+Returns
+Drawable
+
+loadLabel
+Added in API level 7
+public CharSequence loadLabel (PackageManager pm)
+
+Load the user-displayed label for this wallpaper.
+
+Parameters
+pm
+PackageManager: Supply a PackageManager used to load the wallpaper's resources.
+
+Returns
+CharSequence
+
+loadThumbnail
+Added in API level 7
+public Drawable loadThumbnail (PackageManager pm)
+
+Load the thumbnail image for this wallpaper.
+
+Parameters
+pm
+PackageManager: Supply a PackageManager used to load the wallpaper's resources.
+
+Returns
+Drawable
+
+shouldUseDefaultUnfoldTransition
+Added in API level 32
+public boolean shouldUseDefaultUnfoldTransition ()
+
+Returns whether this wallpaper should receive default zooming updates when the device changes its state (e.g. when folding or unfolding a foldable device). If set to false the wallpaper will not receive zoom events when changing the device state, so it can implement its own transition instead.
+
+This corresponds to the value R.styleable.Wallpaper_shouldUseDefaultUnfoldTransition in the XML description of the wallpaper.
+
+The default value is true.
+
+Related XML Attributes:
+
+android:shouldUseDefaultUnfoldTransition
+Returns
+boolean
+true if wallpaper should receive default device state change transition updates
+
+See also:
+
+R.styleable.Wallpaper_shouldUseDefaultUnfoldTransition
+supportsMultipleDisplays
+Added in API level 29
+public boolean supportsMultipleDisplays ()
+
+Returns whether this wallpaper service can support multiple engines to render on each surface independently. An example use case is a multi-display set-up where the wallpaper service can render surfaces to each of the connected displays.
+
+This corresponds to the value R.styleable.Wallpaper_supportsMultipleDisplays in the XML description of the wallpaper.
+
+The default value is false.
+
+Related XML Attributes:
+
+android:supportsMultipleDisplays
+Returns
+boolean
+true if multiple engines can render independently on each surface.
+
+See also:
+
+WallpaperService.onCreateEngine()
+WallpaperService.Engine.onCreate(SurfaceHolder)
+toString
+Added in API level 7
+public String toString ()
+
+Returns a string representation of the object.
+
+Returns
+String
+a string representation of the object.
+
+writeToParcel
+Added in API level 7
+public void writeToParcel (Parcel dest, 
+                int flags)
+
+Used to package this object into a Parcel.
+
+Parameters
+dest
+Parcel: The Parcel to be written.
+
+flags
+int: The flags used for parceling.
+
+Content and code samples on this page are subject to the licenses described in the Content License. Java and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates.
+
+Last updated 2026-08-03 UTC.
+
+MORE ANDROID
+Android
+Android for Enterprise
+Security
+Source
+News
+Blog
+Podcasts
+DISCOVER
+Gaming
+Machine Learning
+Health & Fitness
+Camera & Media
+Privacy
+5G
+ANDROID DEVICES
+Large screens
+Wear OS
+ChromeOS devices
+Android for cars
+Android TV
+RELEASES
+Android 17
+Android 16
+Android 15
+Android 14
+Android 13
+Android 12
+Android 11
+DOCUMENTATION AND DOWNLOADS
+Android Studio guide
+Developers guides
+API reference
+Download Studio
+Android NDK
+SUPPORT
+Report platform bug
+Report documentation bug
+Google Play support
+Join research studies
+Android
+Chrome
+Firebase
+Google Cloud Platform
+All products
+Privacy
+License
+Brand guidelines
+Get news and tips by email
+Subscribe

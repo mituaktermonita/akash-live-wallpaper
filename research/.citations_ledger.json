@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 2,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 3,
+      "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 4,
+      "url": "https://services.gradle.org/distributions/gradle-9.6.0-bin.zip",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 5,
+      "url": "https://docs.gradle.org/9.6.0/release-notes.html",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 6,
+      "url": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 7,
+      "url": "https://kotlinlang.org/docs/_llms/gradle-configure-project.txt",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 8,
+      "url": "https://kotlinlang.org/docs/gradle-configure-project.html",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 9,
+      "url": "https://pub.dev/api/packages/geolocator",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 10,
+      "url": "https://pub.dev/api/packages/flutter_lints",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 11,
+      "url": "https://raw.githubusercontent.com/flutter/flutter/3.50.1/packages/flutter_tools/lib/src/android/gradle_utils.dart",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 12,
+      "url": "https://raw.githubusercontent.com/flutter/flutter/3.50.1/packages/flutter_tools/templates/app/android.tmpl/settings.gradle.kts.tmpl",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 13,
+      "url": "https://raw.githubusercontent.com/flutter/flutter/3.50.1/packages/flutter_tools/templates/app/android-kotlin.tmpl/app/build.gradle.kts.tmpl",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 14,
+      "url": "https://raw.githubusercontent.com/flutter/flutter/3.50.1/packages/flutter_tools/templates/app/android.tmpl/gradle/wrapper/gradle-wrapper.properties.tmpl",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 15,
+      "url": "https://developer.android.com/build/releases/agp-9-3-0-release-notes",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 16,
+      "url": "https://services.gradle.org/versions/current",
+      "title": "",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": 17,
+      "url": "https://services.gradle.org/distributions/gradle-9.6.0-all.zip",
+      "title": "",
+      "accessed": "2026-11-30"
+    }
+  ]
+}

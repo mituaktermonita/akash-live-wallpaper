@@ -1,0 +1,982 @@
+Skip to main content
+
+developer.android.com uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic. Learn more
+
+Hide
+Sign in
+API REFERENCE
+Essentials
+More
+Design & Plan
+More
+Develop
+More
+Google Play
+More
+Blog
+More
+Android Studio
+Android API Reference
+Overview
+Android Platform
+Packages
+API level
+REL
+37.2
+37.1
+37
+36.1
+36
+35
+34
+33
+32
+31
+30
+29
+28
+27
+26
+25
+24
+23
+22
+21
+20
+19
+18
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Class Index
+Package Index
+android
+android.accessibilityservice
+android.accounts
+android.adservices
+android.adservices.adid
+android.adservices.adselection
+android.adservices.appsetid
+android.adservices.common
+android.adservices.customaudience
+android.adservices.exceptions
+android.adservices.measurement
+android.adservices.ondevicepersonalization
+android.adservices.signals
+android.adservices.topics
+android.animation
+android.annotation
+android.app
+android.app.admin
+android.app.admin.policy
+android.app.appfunctions
+android.app.appsearch
+android.app.appsearch.exceptions
+android.app.appsearch.observer
+android.app.appsearch.util
+android.app.assist
+android.app.backup
+android.app.blob
+android.app.contentsafety
+android.app.jank
+android.app.job
+android.app.people
+android.app.permissionui
+android.app.privatecompute
+android.app.role
+android.app.sdksandbox
+android.app.sdksandbox.sdkprovider
+android.app.slice
+android.app.time
+android.app.usage
+android.app.voiceinteraction
+android.app.wallpaper
+android.appwidget
+android.bluetooth
+android.bluetooth.le
+android.companion
+android.companion.virtual
+android.content
+android.content.om
+android.content.pm
+android.content.pm.verify.domain
+android.content.pm.webapp
+android.content.res
+android.content.res.loader
+android.credentials
+android.crypto.hpke
+android.database
+android.database.sqlite
+android.devicelock
+android.drm
+android.gesture
+android.graphics
+android.graphics.drawable
+android.graphics.drawable.shapes
+android.graphics.fonts
+android.graphics.pdf
+android.graphics.pdf.component
+android.graphics.pdf.content
+android.graphics.pdf.models
+android.graphics.pdf.models.selection
+android.graphics.text
+android.hardware
+android.hardware.biometrics
+android.hardware.camera2
+android.hardware.camera2.params
+android.hardware.display
+android.hardware.hid
+android.hardware.input
+android.hardware.lights
+android.hardware.serial
+android.hardware.usb
+android.health.connect
+android.health.connect.changelog
+android.health.connect.datatypes
+android.health.connect.datatypes.units
+android.icu.lang
+android.icu.math
+android.icu.number
+android.icu.text
+android.icu.util
+android.inputmethodservice
+android.location
+android.location.altitude
+android.location.provider
+android.media
+android.media.audiofx
+android.media.browse
+android.media.effect
+android.media.metrics
+android.media.midi
+android.media.projection
+android.media.quality
+android.media.session
+android.media.tv
+android.media.tv.ad
+android.media.tv.interactive
+android.mtp
+android.net
+android.net.dns
+android.net.eap
+android.net.http
+android.net.ipsec.ike
+android.net.ipsec.ike.exceptions
+android.net.nsd
+android.net.rtp
+android.net.sip
+android.net.ssl
+android.net.vcn
+android.net.wifi
+android.net.wifi.aware
+android.net.wifi.hotspot2
+android.net.wifi.hotspot2.omadm
+android.net.wifi.hotspot2.pps
+android.net.wifi.p2p
+android.net.wifi.p2p.nsd
+android.net.wifi.rtt
+android.nfc
+android.nfc.cardemulation
+android.nfc.tech
+android.opengl
+android.os
+android.os.ext
+android.os.flagging
+android.os.health
+android.os.multisensory
+android.os.storage
+android.os.storage.operations
+android.os.storage.operations.sources
+android.os.storage.operations.targets
+android.os.strictmode
+android.os.vibrator
+android.preference
+android.print
+android.print.pdf
+android.printservice
+android.provider
+android.ranging
+android.ranging.ble
+android.ranging.ble.cs
+android.ranging.ble.rssi
+android.ranging.oob
+android.ranging.raw
+android.ranging.uwb
+android.ranging.wifi.pd
+android.ranging.wifi.rtt
+android.renderscript
+android.sax
+android.se.omapi
+android.security
+android.security.advancedprotection
+android.security.authenticationpolicy
+android.security.identity
+android.security.keystore
+android.security.net.config
+android.service.assist.classification
+android.service.autofill
+android.service.carrier
+android.service.chooser
+android.service.contentsafety
+android.service.controls
+android.service.controls.actions
+android.service.controls.templates
+android.service.credentials
+android.service.dreams
+android.service.media
+android.service.messaging
+android.service.notification
+android.service.persistentdata
+android.service.quickaccesswallet
+android.service.quicksettings
+android.service.restrictions
+android.service.settings.preferences
+android.service.textservice
+android.service.voice
+android.service.vr
+android.service.wallpaper
+Overview
+Classes
+WallpaperService
+WallpaperService.Engine
+android.speech
+android.speech.tts
+android.system
+android.telecom
+android.telephony
+android.telephony.cdma
+android.telephony.data
+android.telephony.emergency
+android.telephony.euicc
+android.telephony.gsm
+android.telephony.ims
+android.telephony.ims.feature
+android.telephony.ims.stub
+android.telephony.mbms
+android.telephony.satellite
+android.test
+android.test.mock
+android.test.suitebuilder
+android.test.suitebuilder.annotation
+android.text
+android.text.format
+android.text.method
+android.text.style
+android.text.util
+android.transition
+android.util
+android.util.function
+android.util.proto
+android.view
+android.view.accessibility
+android.view.animation
+android.view.autofill
+android.view.contentcapture
+android.view.displayhash
+android.view.inputmethod
+android.view.inspector
+android.view.textclassifier
+android.view.textservice
+android.view.translation
+android.webkit
+android.widget
+android.widget.inline
+android.widget.photopicker
+android.window
+dalvik.annotation
+dalvik.annotation.optimization
+dalvik.bytecode
+dalvik.system
+java.awt.font
+java.beans
+java.io
+java.lang
+java.lang.annotation
+java.lang.invoke
+java.lang.ref
+java.lang.reflect
+java.lang.runtime
+java.math
+java.net
+java.nio
+java.nio.channels
+java.nio.channels.spi
+java.nio.charset
+java.nio.charset.spi
+java.nio.file
+java.nio.file.attribute
+java.nio.file.spi
+java.security
+java.security.acl
+java.security.cert
+java.security.interfaces
+java.security.spec
+java.sql
+java.text
+java.time
+java.time.chrono
+java.time.format
+java.time.temporal
+java.time.zone
+java.util
+java.util.concurrent
+java.util.concurrent.atomic
+java.util.concurrent.locks
+java.util.function
+java.util.jar
+java.util.logging
+java.util.prefs
+java.util.random
+java.util.regex
+java.util.stream
+java.util.zip
+javax.annotation.processing
+javax.crypto
+javax.crypto.interfaces
+javax.crypto.spec
+javax.microedition.khronos.egl
+javax.microedition.khronos.opengles
+javax.net
+javax.net.ssl
+javax.security.auth
+javax.security.auth.callback
+javax.security.auth.login
+javax.security.auth.x500
+javax.security.cert
+javax.sql
+javax.xml
+javax.xml.datatype
+javax.xml.namespace
+javax.xml.parsers
+javax.xml.transform
+javax.xml.transform.dom
+javax.xml.transform.sax
+javax.xml.transform.stream
+javax.xml.validation
+javax.xml.xpath
+org.apache.http.conn
+org.apache.http.conn.scheme
+org.apache.http.conn.ssl
+org.apache.http.params
+org.json
+org.w3c.dom
+org.w3c.dom.ls
+org.xml.sax
+org.xml.sax.ext
+org.xml.sax.helpers
+org.xmlpull.v1
+org.xmlpull.v1.sax2
+Android Developers
+Develop
+API reference
+Was this helpful?
+On this page
+Summary
+Public constructors
+Public methods
+Protected methods
+Inherited methods
+Public constructors
+Engine
+Public methods
+Added in API level 7
+WallpaperService.Engine
+Kotlin |Java
+
+public class WallpaperService.Engine
+extends Object
+
+java.lang.Object
+   ↳	android.service.wallpaper.WallpaperService.Engine
+
+
+
+The actual implementation of a wallpaper. A wallpaper service may have multiple instances running (for example as a real wallpaper and as a preview), each of which is represented by its own Engine instance. You must implement WallpaperService.onCreateEngine() to return your concrete Engine implementation.
+
+Summary
+Public constructors
+Engine()
+
+Default constructor
+
+Public methods
+int
+getDesiredMinimumHeight()
+
+Convenience for WallpaperManager.getDesiredMinimumHeight(), returning the height that the system would like this wallpaper to run in.
+
+int
+getDesiredMinimumWidth()
+
+Convenience for WallpaperManager.getDesiredMinimumWidth(), returning the width that the system would like this wallpaper to run in.
+
+Context
+getDisplayContext()
+
+The Context with resources that match the current display the wallpaper is on.
+
+SurfaceHolder
+getSurfaceHolder()
+
+Provides access to the surface in which this wallpaper is drawn.
+
+int
+getWallpaperFlags()
+
+Returns the current wallpaper flags indicating which screen this Engine is rendering to.
+
+boolean
+isPreview()
+
+Returns true if this engine is running in preview mode -- that is, it is being shown to the user before they select it as the actual wallpaper.
+
+boolean
+isVisible()
+
+Return whether the wallpaper is currently visible to the user, this is the last value supplied to onVisibilityChanged(boolean).
+
+void
+notifyColorsChanged()
+
+Notifies the engine that wallpaper colors changed significantly.
+
+WallpaperDescription
+onApplyWallpaper(int which)
+
+Called when the wallpaper preview rendered by this engine is about to be persisted as a selected wallpaper.
+
+void
+onApplyWindowInsets(WindowInsets insets)
+
+Called with the current insets that are in effect for the wallpaper.
+
+Bundle
+onCommand(String action, int x, int y, int z, Bundle extras, boolean resultRequested)
+
+Process a command that was sent to the wallpaper with WallpaperManager.sendWallpaperCommand.
+
+WallpaperColors
+onComputeColors()
+
+Called by the system when it needs to know what colors the wallpaper is using.
+
+void
+onCreate(SurfaceHolder surfaceHolder)
+
+Called once to initialize the engine.
+
+void
+onDesiredSizeChanged(int desiredWidth, int desiredHeight)
+
+Called when an application has changed the desired virtual size of the wallpaper.
+
+void
+onDestroy()
+
+Called right before the engine is going away.
+
+void
+onOffsetsChanged(float xOffset, float yOffset, float xOffsetStep, float yOffsetStep, int xPixelOffset, int yPixelOffset)
+
+Called to inform you of the wallpaper's offsets changing within its contain, corresponding to the container's call to WallpaperManager.setWallpaperOffsets().
+
+void
+onSurfaceChanged(SurfaceHolder holder, int format, int width, int height)
+
+Convenience for SurfaceHolder.Callback.surfaceChanged().
+
+void
+onSurfaceCreated(SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceCreated().
+
+void
+onSurfaceDestroyed(SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceDestroyed().
+
+void
+onSurfaceRedrawNeeded(SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceRedrawNeeded().
+
+void
+onTouchEvent(MotionEvent event)
+
+Called as the user performs touch-screen interaction with the window that is currently showing this wallpaper.
+
+void
+onVisibilityChanged(boolean visible)
+
+Called to inform you of the wallpaper becoming visible or hidden.
+
+void
+onWallpaperFlagsChanged(int which)
+
+Called when the current wallpaper flags change.
+
+void
+onZoomChanged(float zoom)
+
+Called when the zoom level of the wallpaper changed.
+
+void
+setOffsetNotificationsEnabled(boolean enabled)
+
+Control whether this wallpaper will receive notifications when the wallpaper has been scrolled.
+
+void
+setTouchEventsEnabled(boolean enabled)
+
+Control whether this wallpaper will receive raw touch events from the window manager as the user interacts with the window that is currently displaying the wallpaper.
+
+Protected methods
+
+void	dump(String prefix, FileDescriptor fd, PrintWriter out, String[] args)
+Inherited methods
+From class java.lang.Object
+Public constructors
+Engine
+Added in API level 7
+public Engine ()
+
+Default constructor
+
+Public methods
+getDesiredMinimumHeight
+Added in API level 7
+public int getDesiredMinimumHeight ()
+
+Convenience for WallpaperManager.getDesiredMinimumHeight(), returning the height that the system would like this wallpaper to run in.
+
+Returns
+int
+
+getDesiredMinimumWidth
+Added in API level 7
+public int getDesiredMinimumWidth ()
+
+Convenience for WallpaperManager.getDesiredMinimumWidth(), returning the width that the system would like this wallpaper to run in.
+
+Returns
+int
+
+getDisplayContext
+Added in API level 29
+public Context getDisplayContext ()
+
+The Context with resources that match the current display the wallpaper is on. For multiple display environment, multiple engines can be created to render on each display, but these displays may have different densities. Use this context to get the corresponding resources for currently display, avoiding the context of the service.
+
+The display context will never be null after Engine.onCreate(SurfaceHolder) has been called.
+
+Returns
+Context
+A Context for current display.
+
+getSurfaceHolder
+Added in API level 7
+public SurfaceHolder getSurfaceHolder ()
+
+Provides access to the surface in which this wallpaper is drawn.
+
+Returns
+SurfaceHolder
+
+getWallpaperFlags
+Added in API level 34
+public int getWallpaperFlags ()
+
+Returns the current wallpaper flags indicating which screen this Engine is rendering to.
+
+Returns
+int
+Value is either 0 or a combination of the following:
+WallpaperManager.FLAG_SYSTEM
+WallpaperManager.FLAG_LOCK
+
+isPreview
+Added in API level 7
+public boolean isPreview ()
+
+Returns true if this engine is running in preview mode -- that is, it is being shown to the user before they select it as the actual wallpaper.
+
+Returns
+boolean
+
+isVisible
+Added in API level 7
+public boolean isVisible ()
+
+Return whether the wallpaper is currently visible to the user, this is the last value supplied to onVisibilityChanged(boolean).
+
+Returns
+boolean
+
+notifyColorsChanged
+Added in API level 27
+public void notifyColorsChanged ()
+
+Notifies the engine that wallpaper colors changed significantly. This will trigger a onComputeColors() call.
+
+onApplyWallpaper
+Added in API level 36
+public WallpaperDescription onApplyWallpaper (int which)
+
+Called when the wallpaper preview rendered by this engine is about to be persisted as a selected wallpaper. The returned WallpaperDescription (if any) will be persisted by the system and passed into subsequent calls to WallpaperService.onCreateEngine(WallpaperDescription). This allows the Engine to perform any necessary bookkeeping before a wallpaper being previewed is set on the device, and update the description if necessary.
+
+Parameters
+which
+int: Specifies wallpaper destination: home, lock, or both.
+Value is either 0 or a combination of the following:
+WallpaperManager.FLAG_SYSTEM
+WallpaperManager.FLAG_LOCK
+
+Returns
+WallpaperDescription
+the description of the applied wallpaper, or null if description is unchanged
+
+onApplyWindowInsets
+Added in API level 21
+public void onApplyWindowInsets (WindowInsets insets)
+
+Called with the current insets that are in effect for the wallpaper. This gives you the part of the overall wallpaper surface that will generally be visible to the user (ignoring position offsets applied to it).
+This method must be called from the main thread of your app.
+
+Parameters
+insets
+WindowInsets: Insets to apply.
+
+onCommand
+Added in API level 7
+public Bundle onCommand (String action, 
+                int x, 
+                int y, 
+                int z, 
+                Bundle extras, 
+                boolean resultRequested)
+
+Process a command that was sent to the wallpaper with WallpaperManager.sendWallpaperCommand. The default implementation does nothing, and always returns null as the result.
+This method must be called from the main thread of your app.
+
+Parameters
+action
+String: The name of the command to perform. This tells you what to do and how to interpret the rest of the arguments.
+
+x
+int: Generic integer parameter.
+
+y
+int: Generic integer parameter.
+
+z
+int: Generic integer parameter.
+
+extras
+Bundle: Any additional parameters.
+
+resultRequested
+boolean: If true, the caller is requesting that a result, appropriate for the command, be returned back.
+
+Returns
+Bundle
+If returning a result, create a Bundle and place the result data in to it. Otherwise return null.
+
+onComputeColors
+Added in API level 27
+public WallpaperColors onComputeColors ()
+
+Called by the system when it needs to know what colors the wallpaper is using. You might return null if no color information is available at the moment. In that case you might want to call notifyColorsChanged() when color information becomes available.
+
+The simplest way of creating a WallpaperColors object is by using android.app.WallpaperColors.fromBitmap(Bitmap) or android.app.WallpaperColors.fromDrawable(Drawable), but you can also specify your main colors by constructing a WallpaperColors object manually.
+This method must be called from the main thread of your app.
+
+Returns
+WallpaperColors
+Wallpaper colors.
+
+onCreate
+Added in API level 7
+public void onCreate (SurfaceHolder surfaceHolder)
+
+Called once to initialize the engine. After returning, the engine's surface will be created by the framework.
+This method must be called from the main thread of your app.
+
+Parameters
+surfaceHolder
+SurfaceHolder
+
+onDesiredSizeChanged
+Added in API level 7
+public void onDesiredSizeChanged (int desiredWidth, 
+                int desiredHeight)
+
+Called when an application has changed the desired virtual size of the wallpaper.
+This method must be called from the main thread of your app.
+
+Parameters
+desiredWidth
+int
+
+desiredHeight
+int
+
+onDestroy
+Added in API level 7
+public void onDestroy ()
+
+Called right before the engine is going away. After this the surface will be destroyed and this Engine object is no longer valid.
+This method must be called from the main thread of your app.
+
+onOffsetsChanged
+Added in API level 7
+public void onOffsetsChanged (float xOffset, 
+                float yOffset, 
+                float xOffsetStep, 
+                float yOffsetStep, 
+                int xPixelOffset, 
+                int yPixelOffset)
+
+Called to inform you of the wallpaper's offsets changing within its contain, corresponding to the container's call to WallpaperManager.setWallpaperOffsets().
+This method must be called from the main thread of your app.
+
+Parameters
+xOffset
+float
+
+yOffset
+float
+
+xOffsetStep
+float
+
+yOffsetStep
+float
+
+xPixelOffset
+int
+
+yPixelOffset
+int
+
+onSurfaceChanged
+Added in API level 7
+public void onSurfaceChanged (SurfaceHolder holder, 
+                int format, 
+                int width, 
+                int height)
+
+Convenience for SurfaceHolder.Callback.surfaceChanged().
+This method must be called from the main thread of your app.
+
+Parameters
+holder
+SurfaceHolder
+
+format
+int
+
+width
+int
+
+height
+int
+
+onSurfaceCreated
+Added in API level 7
+public void onSurfaceCreated (SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceCreated().
+This method must be called from the main thread of your app.
+
+Parameters
+holder
+SurfaceHolder
+
+onSurfaceDestroyed
+Added in API level 7
+public void onSurfaceDestroyed (SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceDestroyed().
+This method must be called from the main thread of your app.
+
+Parameters
+holder
+SurfaceHolder
+
+onSurfaceRedrawNeeded
+Added in API level 9
+public void onSurfaceRedrawNeeded (SurfaceHolder holder)
+
+Convenience for SurfaceHolder.Callback.surfaceRedrawNeeded().
+This method must be called from the main thread of your app.
+
+Parameters
+holder
+SurfaceHolder
+
+onTouchEvent
+Added in API level 7
+public void onTouchEvent (MotionEvent event)
+
+Called as the user performs touch-screen interaction with the window that is currently showing this wallpaper. Note that the events you receive here are driven by the actual application the user is interacting with, so if it is slow you will get fewer move events.
+This method must be called from the main thread of your app.
+
+Parameters
+event
+MotionEvent
+
+onVisibilityChanged
+Added in API level 7
+public void onVisibilityChanged (boolean visible)
+
+Called to inform you of the wallpaper becoming visible or hidden. It is very important that a wallpaper only use CPU while it is visible..
+This method must be called from the main thread of your app.
+
+Parameters
+visible
+boolean
+
+onWallpaperFlagsChanged
+Added in API level 34
+public void onWallpaperFlagsChanged (int which)
+
+Called when the current wallpaper flags change.
+This method must be called from the main thread of your app.
+
+Parameters
+which
+int: The new flag value.
+Value is either 0 or a combination of the following:
+WallpaperManager.FLAG_SYSTEM
+WallpaperManager.FLAG_LOCK
+
+See also:
+
+getWallpaperFlags()
+onZoomChanged
+Added in API level 30
+public void onZoomChanged (float zoom)
+
+Called when the zoom level of the wallpaper changed. This method will be called with the initial zoom level when the surface is created.
+This method must be called from the main thread of your app.
+
+Parameters
+zoom
+float: the zoom level, between 0 indicating fully zoomed in and 1 indicating fully zoomed out.
+Value is between 0.0f and 1.0f inclusive
+
+setOffsetNotificationsEnabled
+Added in API level 15
+public void setOffsetNotificationsEnabled (boolean enabled)
+
+Control whether this wallpaper will receive notifications when the wallpaper has been scrolled. By default, wallpapers will receive notifications, although the default static image wallpapers do not. It is a performance optimization to set this to false.
+
+Parameters
+enabled
+boolean: whether the wallpaper wants to receive offset notifications
+
+setTouchEventsEnabled
+Added in API level 7
+public void setTouchEventsEnabled (boolean enabled)
+
+Control whether this wallpaper will receive raw touch events from the window manager as the user interacts with the window that is currently displaying the wallpaper. By default they are turned off. If enabled, the events will be received in onTouchEvent(MotionEvent).
+
+Parameters
+enabled
+boolean
+
+Protected methods
+dump
+Added in API level 14
+protected void dump (String prefix, 
+                FileDescriptor fd, 
+                PrintWriter out, 
+                String[] args)
+
+Parameters
+prefix
+String
+
+fd
+FileDescriptor
+
+out
+PrintWriter
+
+args
+String
+
+Was this helpful?
+
+No recommendations at this time.
+
+Try signing in to your Google account.
+
+Content and code samples on this page are subject to the licenses described in the Content License. Java and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates.
+
+Last updated 2026-08-03 UTC.
+
+MORE ANDROID
+Android
+Android for Enterprise
+Security
+Source
+News
+Blog
+Podcasts
+DISCOVER
+Gaming
+Machine Learning
+Health & Fitness
+Camera & Media
+Privacy
+5G
+ANDROID DEVICES
+Large screens
+Wear OS
+ChromeOS devices
+Android for cars
+Android TV
+RELEASES
+Android 17
+Android 16
+Android 15
+Android 14
+Android 13
+Android 12
+Android 11
+DOCUMENTATION AND DOWNLOADS
+Android Studio guide
+Developers guides
+API reference
+Download Studio
+Android NDK
+SUPPORT
+Report platform bug
+Report documentation bug
+Google Play support
+Join research studies
+Android
+Chrome
+Firebase
+Google Cloud Platform
+All products
+Privacy
+License
+Brand guidelines
+Get news and tips by email
+Subscribe
