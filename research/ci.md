@@ -1,188 +1,177 @@
 # Akash — GitHub Actions CI implementation notes (Flutter + Android)
 
-Scope: pinned action versions, JDK/Flutter setup, base64 keystore decoding from
-GitHub Secrets, a debug fallback when secrets are unavailable (fork PRs), and artifact
-upload.
+Scope: pinned action versions, JDK/Flutter setup, base64 keystore decoding from GitHub
+Secrets, a debug fallback when secrets are unavailable (fork PRs), and artifact upload,
+aligned with the files actually present in `/opt/data/work/akash`.
 
 Confidence legend:
 
 - `[VERIFIED]` — read from a primary doc/repository opened for this note; `[n]` points to
-  **Sources**.
+  **Sources**. Facts read from the local Akash repo are marked `[VERIFIED — local file]`.
 - `[INFERRED]` — engineering choice not stated in the opened docs.
-- `[UNTESTED]` — the workflow has not been executed in this environment.
+- `[UNTESTED]` — not executed in this environment.
 
 Version numbers and SHAs below were resolved from the actions' own repositories and the
 GitHub release API on **2026-11-30**; re-check before relying on them later.
 
 ---
 
-## 1. Pinned action versions
+## 1. Current Akash CI state (`[VERIFIED — local file]`)
 
-| Action | Pinned major used here | Exact tag resolved 2026-11-30 | Commit SHA (40 hex, from the tag) |
-|---|---|---|---|
-| `actions/checkout` | `@v7` | `v7.0.1` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| `actions/setup-java` | `@v6` | `v6.3.0` | `d1374f8ac74474200d16ef8ecee22c7ae7a51880` |
-| `subosito/flutter-action` | `@v2` | `v2.23.0` | `1a449444c387b1966244ae4d4f8c696479add0b2` |
-| `actions/upload-artifact` | `@v7` | `v7.0.2` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+`.github/workflows/ci.yml`:
 
-Evidence from the opened docs:
+- triggers: push on all branches + `v*` tags, `pull_request`, `workflow_dispatch`;
+  `permissions: contents: write` at workflow level (broader than a build job needs —
+  `[INFERRED]` least-privilege note).
+- pins: `actions/checkout@v4`, `actions/setup-java@v4`, `subosito/flutter-action@v2`,
+  `actions/upload-artifact@v4`, `softprops/action-gh-release@v2`.
+- Java 17 (`temurin`), Flutter `3.50.1`, `cache: true`; runs `flutter pub get`,
+  `flutter analyze`, `flutter test`, `./gradlew testDebugUnitTest --no-daemon`, then
+  `flutter build apk --release --split-per-abi`.
+- signing step decodes `${{ secrets.KEYSTORE_BASE64 }}` to `android/app/upload-keystore.jks`
+  and writes `android/key.properties`, then sets `AKASH_SIGNING=release|debug` via
+  `$GITHUB_ENV`.
+- artifacts: `akash-test-reports`, `akash-apks-${{ github.sha }}`; on `v*` tags attaches
+  APKs to a GitHub Release.
 
-- `actions/checkout` README is "Checkout v7"; v7 adds safer fork-PR handling, v6 moved
-  `persist-credentials` storage out of `.git/config` into `$RUNNER_TEMP`, v5 moved to the
-  Node 24 runtime (runner >= 2.327.1), and `fetch-depth: 0` is required for full
-  tag/history access. `[VERIFIED][7]`
-- `actions/setup-java` README documents v6 and explicitly says v1–v4 are deprecated;
-  inputs `distribution: temurin`, `java-version`, and `cache: gradle` are documented.
-  The README examples use Java 25, but Akash should pin the JDK required by its
-  Android Gradle Plugin (17 or 21), not float to the README example. `[VERIFIED][8]` +
-  `[INFERRED]` (which JDK Akash needs).
-- `subosito/flutter-action` README shows `@v2`, inputs `channel`, `flutter-version`,
-  `cache`, `pub-cache`, `cache-key`; it uses `actions/cache@v5` internally and requires
-  runner >= 2.327.1 for cache support. `[VERIFIED][9]`
-- `actions/upload-artifact` README shows `@v7` in all current examples; v3 was
-  deprecated on 2024-11-30. `[VERIFIED][10]`
+`android/app/build.gradle.kts`:
 
-Security recommendation: GitHub's secure-use guide says to pin actions to a **full-length
-commit SHA** and to trust a tag only if you trust the creator (Verified creator badge is
-a useful signal). `[VERIFIED][11]` Therefore the workflow below uses SHA pins with a
-`# vX.Y.Z` comment. If policy permits major tags, the equivalent lines are:
-
-```yaml
-- uses: actions/checkout@v7
-- uses: actions/setup-java@v6
-- uses: subosito/flutter-action@v2
-- uses: actions/upload-artifact@v7
-```
+- Kotlin DSL (`.kts`), **not** Groovy. Namespace/applicationId
+  `com.mitu.akash.akash`; Java 17 source/target and Kotlin JVM 17.
+- `buildTypes.release.signingConfig = signingConfigs.getByName("debug")` is hardcoded.
+  **No code reads `android/key.properties`**, so the workflow's decoded keystore and the
+  `AKASH_SIGNING` flag are currently ignored: release APKs stay debug-signed. This is the
+  single most important gap to fix. `[VERIFIED — local file]` + `[INFERRED]` (impact).
 
 ---
 
-## 2. Complete workflow (`.github/workflows/flutter-android.yml`)
+## 2. Pinned major versions (verified 2026-11-30)
+
+| Action | Akash pin today | Latest tag found | Commit SHA dereferenced from that tag |
+|---|---|---|---|
+| `actions/checkout` | `@v4` | `v7.0.1` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `actions/setup-java` | `@v4` | `v6.3.0` | `d1374f8ac74474200d16ef8ecee22c7ae7a51880` |
+| `subosito/flutter-action` | `@v2` | `v2.23.0` | `1a449444c387b1966244ae4d4f8c696479add0b2` |
+| `actions/upload-artifact` | `@v4` | `v7.0.2` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+
+The existing `@v4`/`@v4`/`@v2`/`@v4` pins are valid *major* pins. Two upgrade pressures:
+
+- `actions/setup-java` README states versions **v1 through v4 are deprecated** and
+  recommends `v6`; inputs `distribution: temurin`, `java-version`, `cache: gradle` are
+  unchanged. `[VERIFIED][8]`
+- `actions/checkout` v5+ moved to the Node 24 runtime, requiring runner >= 2.327.1 and
+  adding safer fork-PR handling in v7; v6 moved `persist-credentials` storage to
+  `$RUNNER_TEMP`. `fetch-depth: 0` is required for tags/full history. `[VERIFIED][7]`
+- `flutter-action` is still on major `v2`; it documents `channel`, `flutter-version`,
+  `cache`, `pub-cache`, `cache-key`, and uses `actions/cache@v5` internally (runner >=
+  2.327.1 for caching). `[VERIFIED][9]`
+- `upload-artifact` v4+ artifacts are **immutable** and the same name cannot be written
+  by two jobs; unique names such as `akash-apks-${{ github.sha }}` are correct. v3 was
+  deprecated 2024-11-30; v4+ is unsupported on GHES (use v3.2.2 there). `[VERIFIED][10]`
+
+Security: GitHub's secure-use guide recommends pinning to a **full-length commit SHA** and
+trusting a tag only if you trust the creator (Verified creator badge). `[VERIFIED][11]`
+So the safer form is:
 
 ```yaml
-name: flutter-android
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+- uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+- uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+- uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+```
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+If Akash keeps its current majors, only swap the SHAs/comments for the `@v4` pins and
+resolve those SHAs yourself. `softprops/action-gh-release@v2` is also a third-party action
+and should be SHA-pinned by the same rule (SHA not resolved here). `[INFERRED]`
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+---
 
-    env:
-      # [VERIFIED] An unset secret evaluates to an empty string, so this becomes
-      # the literal string 'true' or 'false'. Secrets are allowed in job-level
-      # env, but NOT directly in `if:` conditions. [12][13]
-      SIGNING_AVAILABLE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
-      # [VERIFIED] Pass secrets via environment variables; do not interpolate
-      # them into shell source, which is a script-injection risk. [11][12]
-      AKASH_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-      AKASH_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-      AKASH_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      # [VERIFIED] `runner` context is NOT available in job-level env, so use a
-      # literal path here. It IS available in step-level env. [13]
-      AKASH_KEYSTORE_FILE: /tmp/akash-upload.jks
+## 3. Exact signing step to replace lines 53–75 of `ci.yml`
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0            # [VERIFIED] needed for tags/full history [7]
-          persist-credentials: false # [INFERRED] least privilege for a build job
+Keep the existing secret names. Decode into a temp path, pass credentials via env (never
+interpolate secrets into shell source), and gate the build on a flag written to
+`$GITHUB_ENV`.
 
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin     # [VERIFIED][8]
-          java-version: '17'        # pin to the JDK Akash's AGP requires [8]
-          cache: gradle             # [VERIFIED][8]
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with:
-          channel: stable
-          # [INFERRED] Pin an exact SDK for reproducible builds; `stable` floats.
-          flutter-version: '3.35.0'   # replace with the version pinned by the project
-          cache: true
-          pub-cache: true
-          cache-key: 'flutter-:os:-:channel:-:version:-:arch:-:hash:' # [VERIFIED][9]
-
-      - name: Get dependencies
-        run: flutter pub get
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Test
-        run: flutter test
-
-      - name: Decode base64 keystore
-        if: env.SIGNING_AVAILABLE == 'true'
+```yaml
+      - name: Prepare release signing (base64 keystore, debug fallback)
         env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         run: |
           set -euo pipefail
-          mkdir -p "$(dirname "$AKASH_KEYSTORE_FILE")"
-          chmod 700 "$(dirname "$AKASH_KEYSTORE_FILE")"
-          # [INFERRED] printf avoids a trailing newline; `base64 --decode` is the
-          # GNU form available on ubuntu-latest (macOS uses `base64 -D`).
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$AKASH_KEYSTORE_FILE"
-          chmod 600 "$AKASH_KEYSTORE_FILE"
-          # Fail fast on a corrupt/empty secret rather than a confusing Gradle error.
-          test -s "$AKASH_KEYSTORE_FILE"
-
-      - name: Build
-        run: |
-          set -euo pipefail
-          if [ "$SIGNING_AVAILABLE" = "true" ]; then
-            flutter build appbundle --release
+          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEY_ALIAS:-}" ] && \
+             [ -n "${KEY_PASSWORD:-}" ] && [ -n "${STORE_PASSWORD:-}" ]; then
+            dest="$RUNNER_TEMP/akash-upload.jks"
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$dest"
+            chmod 600 "$dest"
+            test -s "$dest"   # fail fast on a corrupt/empty secret
+            {
+              echo "AKASH_KEYSTORE_FILE=$dest"
+              echo "AKASH_KEY_ALIAS=$KEY_ALIAS"
+              echo "AKASH_KEY_PASSWORD=$KEY_PASSWORD"
+              echo "AKASH_STORE_PASSWORD=$STORE_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "AKASH_SIGNING=release" >> "$GITHUB_ENV"
           else
-            # [VERIFIED] Secrets are not passed to fork-PR workflows. [12]
-            # [INFERRED] Still produce a runnable, debug-signed artifact.
-            flutter build apk --debug
+            echo "AKASH_SIGNING=debug" >> "$GITHUB_ENV"
           fi
 
-      - name: Upload signed app bundle
-        if: env.SIGNING_AVAILABLE == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: akash-app-release       # [VERIFIED] names must be unique [10]
-          path: build/app/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload debug fallback APK
-        if: env.SIGNING_AVAILABLE != 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: akash-apk-debug         # distinct name from the release artifact
-          path: build/app/outputs/flutter-apk/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Remove keystore
-        if: always()
-        run: rm -f "$AKASH_KEYSTORE_FILE"
+      - name: Build release APKs (split per ABI)
+        run: flutter build apk --release --split-per-abi
 ```
 
-Notes on the workflow:
+Key facts:
 
-- `jobs.<job_id>.env` supports `secrets` and `env`-style expressions, and
-  `jobs.<job_id>.steps.if` supports `env` but **not** `secrets`; hence the
-  `SIGNING_AVAILABLE` indirection. `[VERIFIED][12][13]`
-- Secrets are not passed to workflows triggered from a forked repository (with the
-  exception of `GITHUB_TOKEN`), so fork PRs always take the debug branch. `[VERIFIED][12]`
-- Secrets are redacted but redaction is not guaranteed in every transformed form; keep
-  them out of command lines and only in env vars/stdin. `[VERIFIED][11][12]`
-- Output paths (`app-release.aab`, `app-debug.apk`) are Flutter conventions. `[INFERRED]`
-- `[UNTESTED]`: the workflow has not been run on GitHub.
+- Secrets are **not passed** to workflows triggered from a fork (except `GITHUB_TOKEN`),
+  and an unset secret evaluates to an empty string, so the four `-n` checks are the
+  correct "are secrets available" test. `[VERIFIED][12]`
+- Secrets cannot be referenced directly in `if:`; using `$GITHUB_ENV` (or job-level
+  `env`) and then `if: env.AKASH_SIGNING == 'release'` is the documented workaround.
+  `[VERIFIED][12][13]` The availability of GITHUB_ENV-written values in later steps'
+  `env` is `[INFERRED]` (standard Actions behaviour, not spelled out in the docs opened).
+- `printf '%s' "$KEYSTORE_BASE64" | base64 --decode` avoids injecting the secret into
+  shell source and avoids the newline `echo` adds. `[VERIFIED][11][12]` + `[INFERRED]`
+  (newline/base64 nuance). `base64 --decode` is the GNU form on `ubuntu-latest`;
+  macOS uses `base64 -D`.
+- Do not keep the keystore under `android/app/` where it could be caught by a broad
+  artifact path; `$RUNNER_TEMP` plus `chmod 600` and a `if: always()` cleanup step is
+  safer. `[INFERRED]`
+- If the project keeps `android/key.properties`, ensure it is gitignored and never
+  uploaded; it holds cleartext passwords. `[INFERRED]`
+
+Optional artifact gating (so debug fallback artifacts are not mistaken for releases):
+
+```yaml
+      - name: Upload release APKs
+        if: env.AKASH_SIGNING == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: akash-apks-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
+
+      - name: Upload debug fallback APKs
+        if: env.AKASH_SIGNING != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: akash-apks-debug-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
+```
+
+Release-signed and debug-signed artifacts must not share a name: `upload-artifact@v4+`
+artifacts are immutable. `[VERIFIED][10]` Never publish a debug-signed APK/AAB to Play.
+`[INFERRED]`
 
 ---
 
-## 3. Gradle signing config (`android/app/build.gradle`, Groovy)
+## 4. Gradle signing config
+
+### 4a. Requested Groovy form (`android/app/build.gradle`)
+
+Use this if the module is ever converted back to Groovy:
 
 ```groovy
 // Put this before the `android { ... }` block.
@@ -193,31 +182,24 @@ def akashHaveKeystore = akashKeystorePath != null &&
 
 android {
     signingConfigs {
-        debug {
-            // Uses the default Android debug keystore.
-        }
+        debug { /* default debug keystore */ }
         release {
-            // [INFERRED] Only configure release signing when the keystore file
-            // actually exists; otherwise Gradle fails on a missing storeFile.
+            // Guard on file existence: a missing storeFile fails configuration.
             if (akashHaveKeystore) {
                 storeFile file(akashKeystorePath)
-                storePassword System.getenv("AKASH_KEYSTORE_PASSWORD")
+                storePassword System.getenv("AKASH_STORE_PASSWORD")
                 keyAlias System.getenv("AKASH_KEY_ALIAS")
                 keyPassword System.getenv("AKASH_KEY_PASSWORD")
-                // Omit storeType for a JKS keystore; add
-                //     storeType "pkcs12"
-                // only if the file was generated as PKCS#12. [INFERRED]
+                // Omit storeType for JKS; add storeType "pkcs12" for PKCS#12. [INFERRED]
             }
         }
     }
 
     buildTypes {
-        debug {
-            signingConfig signingConfigs.debug
-        }
+        debug { signingConfig signingConfigs.debug }
         release {
-            // [INFERRED] Debug fallback keeps local/CI builds runnable when no
-            // signing secrets are present. NEVER publish this artifact to Play.
+            // Debug fallback keeps local/CI builds runnable with no secrets.
+            // NEVER publish this artifact to Play. [INFERRED]
             signingConfig akashHaveKeystore ? signingConfigs.release : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
@@ -228,40 +210,84 @@ android {
 }
 ```
 
-Why `SIGNING_AVAILABLE` checks all four secrets: if the base64 secret is present but a
-password/alias is missing, the file decodes yet signing fails. Treating that case as
-"no signing" avoids a confusing mid-build failure. `[INFERRED]`
+### 4b. Actual project form (`android/app/build.gradle.kts`)
 
-Local keystore encoding (do this once, outside CI):
+Akash uses Kotlin DSL, so the Groovy block above is illustrative; this is the drop-in
+replacement for its current hardcoded release debug signing:
 
-```bash
-# Linux (GNU base64): -w 0 prevents line wrapping
-base64 -w 0 upload-keystore.jks > upload-keystore.b64
-# macOS:
-base64 -i upload-keystore.jks | pbcopy
+```kotlin
+import java.io.FileInputStream
+import java.util.Properties
+
+val akashKeystorePath = System.getenv("AKASH_KEYSTORE_FILE")
+val akashStorePassword = System.getenv("AKASH_STORE_PASSWORD")
+val akashKeyAlias = System.getenv("AKASH_KEY_ALIAS")
+val akashKeyPassword = System.getenv("AKASH_KEY_PASSWORD")
+val akashHaveKeystore = !akashKeystorePath.isNullOrBlank() &&
+        !akashStorePassword.isNullOrBlank() &&
+        !akashKeyAlias.isNullOrBlank() &&
+        !akashKeyPassword.isNullOrBlank() &&
+        file(akashKeystorePath!!).exists()
+
+android {
+    signingConfigs {
+        create("release") {
+            if (akashHaveKeystore) {
+                storeFile = file(akashKeystorePath!!)
+                storePassword = akashStorePassword
+                keyAlias = akashKeyAlias
+                keyPassword = akashKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            signingConfig = if (akashHaveKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            // Keep existing minify/shrinker settings here if any are added.
+        }
+    }
+}
 ```
 
-`[INFERRED]` — these are tool-specific commands, not from the docs opened.
+All of §4 is `[INFERRED]` engineering guidance (Gradle DSL behaviour), not stated in the
+Android/GitHub docs opened. If the workflow keeps writing `android/key.properties`, read
+that `Properties` file instead of the four `AKASH_*` env vars; the `storeFile=` line in
+the existing workflow is `app/upload-keystore.jks`, relative to the `android/` Gradle root.
+
+Local encoding of the keystore (do once outside CI):
+
+```bash
+base64 -w 0 upload-keystore.jks > upload-keystore.b64   # Linux GNU base64
+base64 -i upload-keystore.jks | pbcopy                   # macOS
+```
+
+`[INFERRED]` — tool-specific commands, not from the docs opened.
 
 ---
 
-## 4. CI pitfalls
+## 5. CI pitfalls
 
 | Pitfall | Rule | Tag |
 |---|---|---|
-| Mutable `@vN` tags | Pin full 40-hex SHA with a `# vX.Y.Z` comment; use tags only if you trust the creator | `[VERIFIED][11]` |
-| Fork PR secret leak | Secrets are absent on fork PRs; gate on job-level env, not `if: secrets...` | `[VERIFIED][12][13]` |
-| `if:` with secrets | Not allowed; set job-level env then test `env.X` | `[VERIFIED][12][13]` |
-| `runner.temp` in job env | Not available there; use step-level env or a literal path | `[VERIFIED][13]` |
-| Script injection | Set secret/untrusted values as env vars and expand `"$VAR"`; never splice `${{ secrets.X }}` into `run:` | `[VERIFIED][11][12]` |
-| Keystore secret inline | Use `printf '%s' "$KEYSTORE_B64" | base64 --decode`, chmod 600, delete with `if: always()` | `[INFERRED]` |
-| Missing storeFile | Guard `signingConfigs.release` on `file(path).exists()` | `[INFERRED]` |
-| Debug-signed release | Never upload to Play; keep a separate artifact name | `[INFERRED]` |
+| Mutable `@vN` tags | Pin full 40-hex SHA with a `# vX.Y.Z` comment; trust tags only from trusted creators | `[VERIFIED][11]` |
+| Stale major pin | `setup-java@v4` is deprecated upstream; evaluate `@v6` | `[VERIFIED][8]` |
+| Fork PR has no secrets | All four secret checks fail; take the debug branch | `[VERIFIED][12]` |
+| `if:` with secrets | Not allowed; use `$GITHUB_ENV` or job-level `env`, then `if: env.X` | `[VERIFIED][12][13]` |
+| `runner.temp` in job-level `env` | Not available there (`runner` context is allowed in step-level `env`/`run`) | `[VERIFIED][13]` |
+| Script injection | Pass values via `env:` and expand `"$VAR"`; never splice `${{ secrets.X }}` into `run:` | `[VERIFIED][11][12]` |
+| Keystore decoding | Use `printf '%s' "$KEYSTORE_BASE64" \| base64 --decode`, `chmod 600`, `test -s`, cleanup `if: always()` | `[INFERRED]` |
+| Missing `storeFile` | Guard signing config on file/env presence before Gradle configures it | `[INFERRED]` |
+| Debug-signed "release" | Current repo hardcodes debug signing for release; fix via §4b, and never publish debug artifacts | `[VERIFIED — local file]` + `[INFERRED]` |
 | Duplicate artifact name | `upload-artifact@v4+` artifacts are immutable; one name per job/run | `[VERIFIED][10]` |
 | Hidden secret upload | `include-hidden-files` defaults to false; leave it false | `[VERIFIED][10]` |
-| Silent missing outputs | `if-no-files-found: error` and check paths after build | `[VERIFIED][10]` |
-| Cache/version drift | Pin exact `flutter-version` and JDK; record cache keys from `pubspec.lock` | `[VERIFIED][8][9]` + `[INFERRED]` |
-| GHES | `upload-artifact@v4+` unsupported on GitHub Enterprise Server; use v3.2.2 there | `[VERIFIED][10]` |
+| Silent missing outputs | `if-no-files-found: error` on APK paths | `[VERIFIED][10]` |
+| Cache/version drift | Keep exact `flutter-version: 3.50.1` and `java-version: '17'`; cache Flutter/pub | `[VERIFIED — local file]` + `[VERIFIED][9]` |
+| Over-broad permissions | `contents: write` at workflow level is more than a build job needs | `[INFERRED]` |
+| GHES | `upload-artifact@v4+` unsupported there; use v3.2.2 | `[VERIFIED][10]` |
 
 ## Sources
 

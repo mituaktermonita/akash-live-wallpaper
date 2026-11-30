@@ -285,7 +285,9 @@ Lifecycle and rendering rules:
 - `onTouchEvent` is delivered from the *foreground app's* window ("if it is slow you will
   get fewer move events"); keep it disabled unless essential. `[VERIFIED][1]`
 - For multi-display, use `getDisplayContext()` (API 29+) for density-correct resources
-  instead of the Service context. `[VERIFIED][1]`
+  instead of the Service context. `[VERIFIED][1]` The repo's `minSdk = flutter.minSdkVersion`
+  is not pinned in source, so guard that call with `Build.VERSION.SDK_INT >= 29` unless
+  the effective minSdk is already 29+. `[INFERRED]`
 - `onApplyWindowInsets` supplies the area generally visible to the user; call it from the
   main thread only. `[VERIFIED][1]`
 
