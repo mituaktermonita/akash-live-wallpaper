@@ -49,8 +49,8 @@ jobs:
         run: flutter test
 
       - name: Kotlin unit tests (astronomy vectors)
-        working-directory: android
-        run: ./gradlew testDebugUnitTest --no-daemon
+        # Explicit cd keeps this step independent of runner working-directory handling.
+        run: cd android && bash ./gradlew testDebugUnitTest --no-daemon
 
       - name: Prepare release signing when secrets exist
         env:
